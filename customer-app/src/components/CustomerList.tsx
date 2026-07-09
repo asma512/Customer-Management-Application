@@ -16,11 +16,11 @@ const CustomerList = ({ customers, onDelete }: Props) => {
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
           <tr style={{ backgroundColor: '#e5e7eb', textAlign: 'left' }}>
-            <th style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Name</th>
-            <th style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Email</th>
-            <th style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Phone</th>
-            <th style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>City</th>
-            <th style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Actions</th>
+            <th scope="col" style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Name</th>
+            <th scope="col" style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Email</th>
+            <th scope="col" style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Phone</th>
+            <th scope="col" style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>City</th>
+            <th scope="col" style={{ padding: '0.75rem', borderBottom: '1px solid #d1d5db' }}>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -31,11 +31,16 @@ const CustomerList = ({ customers, onDelete }: Props) => {
               <td style={{ padding: '0.75rem' }}>{customer.phone}</td>
               <td style={{ padding: '0.75rem' }}>{customer.city}</td>
               <td style={{ padding: '0.75rem' }}>
-                <Link to={`/edit/${customer.id}`} style={{ marginRight: '0.75rem', color: '#2563eb', fontWeight: 700 }}>
+                <Link
+                  to={`/edit/${customer.id}`}
+                  aria-label={`Edit ${customer.name}`}
+                  style={{ marginRight: '0.75rem', color: '#2563eb', fontWeight: 700 }}
+                >
                   Edit
                 </Link>
                 <button
                   type="button"
+                  aria-label={`Delete ${customer.name}`}
                   onClick={() => onDelete(customer.id)}
                   style={{
                     backgroundColor: '#ef4444',

@@ -88,87 +88,98 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem', maxWidth: '700px' }}>
-      <label>
-        Name
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          style={inputStyle('name')}
-        />
-        {errors.name && <p style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>{errors.name}</p>}
-      </label>
+      <label htmlFor="customer-name">Name</label>
+      <input
+        id="customer-name"
+        type="text"
+        name="name"
+        value={formData.name}
+        onChange={handleChange}
+        aria-invalid={Boolean(errors.name)}
+        aria-describedby={errors.name ? 'customer-name-error' : undefined}
+        style={inputStyle('name')}
+      />
+      {errors.name && (
+        <p id="customer-name-error" role="alert" style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>
+          Error: {errors.name}
+        </p>
+      )}
 
-      <label>
-        Email
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          style={inputStyle('email')}
-        />
-        {errors.email && <p style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>{errors.email}</p>}
-      </label>
+      <label htmlFor="customer-email">Email</label>
+      <input
+        id="customer-email"
+        type="email"
+        name="email"
+        value={formData.email}
+        onChange={handleChange}
+        aria-invalid={Boolean(errors.email)}
+        aria-describedby={errors.email ? 'customer-email-error' : undefined}
+        style={inputStyle('email')}
+      />
+      {errors.email && (
+        <p id="customer-email-error" role="alert" style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>
+          Error: {errors.email}
+        </p>
+      )}
 
-      <label>
-        Phone
-        <input
-          type="tel"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-          style={inputStyle('phone')}
-        />
-        {errors.phone && <p style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>{errors.phone}</p>}
-      </label>
+      <label htmlFor="customer-phone">Phone</label>
+      <input
+        id="customer-phone"
+        type="tel"
+        name="phone"
+        value={formData.phone}
+        onChange={handleChange}
+        aria-invalid={Boolean(errors.phone)}
+        aria-describedby={errors.phone ? 'customer-phone-error' : undefined}
+        style={inputStyle('phone')}
+      />
+      {errors.phone && (
+        <p id="customer-phone-error" role="alert" style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>
+          Error: {errors.phone}
+        </p>
+      )}
 
-      <label>
-        Address
-        <input
-          type="text"
-          name="address"
-          value={formData.address}
-          onChange={handleChange}
-          style={inputStyle('address')}
-        />
-      </label>
+      <label htmlFor="customer-address">Address</label>
+      <input
+        id="customer-address"
+        type="text"
+        name="address"
+        value={formData.address}
+        onChange={handleChange}
+        style={inputStyle('address')}
+      />
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-        <label>
-          City
-          <input
-            type="text"
-            name="city"
-            value={formData.city}
-            onChange={handleChange}
-            style={inputStyle('city')}
-          />
-        </label>
+        <label htmlFor="customer-city">City</label>
+        <input
+          id="customer-city"
+          type="text"
+          name="city"
+          value={formData.city}
+          onChange={handleChange}
+          style={inputStyle('city')}
+        />
 
-        <label>
-          State
-          <input
-            type="text"
-            name="state"
-            value={formData.state}
-            onChange={handleChange}
-            style={inputStyle('state')}
-          />
-        </label>
+        <label htmlFor="customer-state">State</label>
+        <input
+          id="customer-state"
+          type="text"
+          name="state"
+          value={formData.state}
+          onChange={handleChange}
+          style={inputStyle('state')}
+        />
       </div>
 
-      <label>
-        ZIP Code
-        <input
-          type="text"
-          name="zip"
-          value={formData.zip}
-          onChange={handleChange}
-          style={inputStyle('zip')}
-        />
-      </label>
+      <label htmlFor="customer-zip">ZIP Code</label>
+      <input
+        id="customer-zip"
+        type="text"
+        name="zip"
+        value={formData.zip}
+        onChange={handleChange}
+        style={inputStyle('zip')}
+      />
 
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
         <button
