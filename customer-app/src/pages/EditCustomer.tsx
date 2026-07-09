@@ -6,7 +6,7 @@ import { useCustomerContext } from '../hooks/useCustomerContext';
 const EditCustomer = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { customers, updateCustomer, isLoading } = useCustomerContext();
+  const { customers, updateCustomer, isLoading, error } = useCustomerContext();
   const numericId = Number(id);
 
   const customer = useMemo(
@@ -20,6 +20,10 @@ const EditCustomer = () => {
 
   if (isLoading) {
     return <p>Loading customer...</p>;
+  }
+
+  if (error) {
+    return <p style={{ color: 'red' }}>{error}</p>;
   }
 
   if (!customer) {
@@ -36,7 +40,7 @@ const EditCustomer = () => {
   return (
     <section>
       <h1>Edit Customer</h1>
-      <CustomerForm initialValues={customer} onSubmit={handleSubmit} submitLabel="Save changes" />
+      <CustomerForm initialData={customer} onSubmit={handleSubmit} onCancel={() => navigate('/')} />
     </section>
   );
 };

@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import type { CustomerFormData } from '../types/customer';
 
+type CustomerFormErrors = Partial<Record<keyof CustomerFormData, string>>;
+
 interface CustomerFormProps {
-  initialValues?: CustomerFormData;
+  initialData?: CustomerFormData;
   onSubmit: (data: CustomerFormData) => Promise<void>;
-  submitLabel: string;
+  onCancel?: () => void;
 }
 
 const emptyForm: CustomerFormData = {
@@ -17,42 +19,75 @@ const emptyForm: CustomerFormData = {
   zip: '',
 };
 
-const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: CustomerFormProps) => {
-  const [formData, setFormData] = useState<CustomerFormData>(initialValues);
+const validateEmail = (value: string) => {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+};
+
+const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) => {
+  const [formData, setFormData] = useState<CustomerFormData>(initialData ?? emptyForm);
+  const [errors, setErrors] = useState<CustomerFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
+  const isEditMode = Boolean(initialData);
 
   useEffect(() => {
-    setFormData(initialValues);
-  }, [initialValues]);
+    setFormData(initialData ?? emptyForm);
+    setErrors({});
+  }, [initialData]);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
+    const { name, value } = event.target as { name: keyof CustomerFormData; value: string };
+
     setFormData((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: undefined }));
+  };
+
+  const validate = () => {
+    const nextErrors: CustomerFormErrors = {};
+
+    if (!formData.name.trim()) {
+      nextErrors.name = 'Name is required.';
+    }
+
+    if (!formData.email.trim()) {
+      nextErrors.email = 'Email is required.';
+    } else if (!validateEmail(formData.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+
+    if (!formData.phone.trim()) {
+      nextErrors.phone = 'Phone is required.';
+    }
+
+    setErrors(nextErrors);
+
+    return Object.keys(nextErrors).length === 0;
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setFormError(null);
-    setIsSubmitting(true);
 
+    if (!validate()) {
+      return;
+    }
+
+    setIsSubmitting(true);
     try {
       await onSubmit(formData);
-    } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Failed to submit customer');
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const inputStyle = (field: keyof CustomerFormData) => ({
+    width: '100%',
+    padding: '0.75rem',
+    marginTop: '0.3rem',
+    borderRadius: '0.375rem',
+    border: errors[field] ? '1px solid #ef4444' : '1px solid #d1d5db',
+  });
+
   return (
     <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem', maxWidth: '700px' }}>
-      {formError && (
-        <div style={{ color: 'red', background: '#fee2e2', padding: '0.75rem', borderRadius: '0.5rem' }}>
-          {formError}
-        </div>
-      )}
-
       <label>
         Name
         <input
@@ -60,9 +95,9 @@ const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: Cust
           name="name"
           value={formData.name}
           onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '0.75rem', marginTop: '0.3rem' }}
+          style={inputStyle('name')}
         />
+        {errors.name && <p style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>{errors.name}</p>}
       </label>
 
       <label>
@@ -72,9 +107,9 @@ const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: Cust
           name="email"
           value={formData.email}
           onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '0.75rem', marginTop: '0.3rem' }}
+          style={inputStyle('email')}
         />
+        {errors.email && <p style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>{errors.email}</p>}
       </label>
 
       <label>
@@ -84,9 +119,9 @@ const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: Cust
           name="phone"
           value={formData.phone}
           onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '0.75rem', marginTop: '0.3rem' }}
+          style={inputStyle('phone')}
         />
+        {errors.phone && <p style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>{errors.phone}</p>}
       </label>
 
       <label>
@@ -96,8 +131,7 @@ const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: Cust
           name="address"
           value={formData.address}
           onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '0.75rem', marginTop: '0.3rem' }}
+          style={inputStyle('address')}
         />
       </label>
 
@@ -109,8 +143,7 @@ const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: Cust
             name="city"
             value={formData.city}
             onChange={handleChange}
-            required
-            style={{ width: '100%', padding: '0.75rem', marginTop: '0.3rem' }}
+            style={inputStyle('city')}
           />
         </label>
 
@@ -121,8 +154,7 @@ const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: Cust
             name="state"
             value={formData.state}
             onChange={handleChange}
-            required
-            style={{ width: '100%', padding: '0.75rem', marginTop: '0.3rem' }}
+            style={inputStyle('state')}
           />
         </label>
       </div>
@@ -134,26 +166,43 @@ const CustomerForm = ({ initialValues = emptyForm, onSubmit, submitLabel }: Cust
           name="zip"
           value={formData.zip}
           onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '0.75rem', marginTop: '0.3rem' }}
+          style={inputStyle('zip')}
         />
       </label>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        style={{
-          backgroundColor: '#2563eb',
-          color: '#fff',
-          border: 'none',
-          padding: '0.9rem 1.4rem',
-          borderRadius: '0.5rem',
-          cursor: isSubmitting ? 'not-allowed' : 'pointer',
-          fontWeight: 700,
-        }}
-      >
-        {isSubmitting ? 'Saving...' : submitLabel}
-      </button>
+      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          style={{
+            backgroundColor: '#2563eb',
+            color: '#fff',
+            border: 'none',
+            padding: '0.9rem 1.4rem',
+            borderRadius: '0.5rem',
+            cursor: isSubmitting ? 'not-allowed' : 'pointer',
+            fontWeight: 700,
+          }}
+        >
+          {isSubmitting ? 'Saving...' : isEditMode ? 'Update Customer' : 'Add Customer'}
+        </button>
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            style={{
+              backgroundColor: '#6b7280',
+              color: '#fff',
+              border: 'none',
+              padding: '0.9rem 1.4rem',
+              borderRadius: '0.5rem',
+              cursor: 'pointer',
+            }}
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 };

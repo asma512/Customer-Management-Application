@@ -3,7 +3,7 @@ import CustomerForm from '../components/CustomerForm';
 import { useCustomerContext } from '../hooks/useCustomerContext';
 
 const AddCustomer = () => {
-  const { addCustomer } = useCustomerContext();
+  const { addCustomer, isLoading, error } = useCustomerContext();
   const navigate = useNavigate();
 
   const handleSubmit = async (customerData: Parameters<typeof addCustomer>[0]) => {
@@ -13,10 +13,15 @@ const AddCustomer = () => {
     }
   };
 
+  if (isLoading) {
+    return <p>Loading customers...</p>;
+  }
+
   return (
     <section>
       <h1>Add Customer</h1>
-      <CustomerForm onSubmit={handleSubmit} submitLabel="Create customer" />
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+      <CustomerForm onSubmit={handleSubmit} onCancel={() => navigate('/')} />
     </section>
   );
 };
