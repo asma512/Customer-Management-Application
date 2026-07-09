@@ -8,7 +8,7 @@ import { CustomerProvider } from './context/CustomerContext';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Customer-Management-Application">
       <CustomerProvider>
         <Layout>
           <ErrorBoundary>
