@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import ErrorBoundary from './components/ErrorBoundary';
 import CustomerList from './pages/CustomerList';
@@ -8,7 +8,7 @@ import { CustomerProvider } from './context/CustomerContext';
 
 function App() {
   return (
-    <BrowserRouter basename="/Customer-Management-Application">
+    <HashRouter>
       <CustomerProvider>
         <Layout>
           <ErrorBoundary>
@@ -20,7 +20,7 @@ function App() {
           </ErrorBoundary>
         </Layout>
       </CustomerProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
