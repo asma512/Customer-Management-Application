@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://<your-username>.github.io/customer-app",
+  "homepage": "https://asma512.github.io/Customer-Management-Application",
   "scripts": {
     "dev": "vite",
     "api": "json-server --watch db.json --port 3001",
