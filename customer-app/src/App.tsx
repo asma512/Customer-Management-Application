@@ -1,0 +1,24 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import CustomerList from './pages/CustomerList';
+import AddCustomer from './pages/AddCustomer';
+import EditCustomer from './pages/EditCustomer';
+import { CustomerProvider } from './context/CustomerContext';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <CustomerProvider>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<CustomerList />} />
+            <Route path="/add" element={<AddCustomer />} />
+            <Route path="/edit/:id" element={<EditCustomer />} />
+          </Routes>
+        </Layout>
+      </CustomerProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;
