@@ -83,7 +83,9 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
     padding: '0.75rem',
     marginTop: '0.3rem',
     borderRadius: '0.375rem',
-    border: errors[field] ? '1px solid #ef4444' : '1px solid #d1d5db',
+    border: errors[field] ? '1px solid var(--danger)' : '1px solid var(--input-border)',
+    backgroundColor: 'var(--input-bg)',
+    color: 'var(--input-text)',
   });
 
   return (
@@ -100,7 +102,7 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
         style={inputStyle('name')}
       />
       {errors.name && (
-        <p id="customer-name-error" role="alert" style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>
+        <p id="customer-name-error" role="alert" style={{ color: 'var(--danger)', margin: '0.25rem 0 0' }}>
           Error: {errors.name}
         </p>
       )}
@@ -117,7 +119,7 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
         style={inputStyle('email')}
       />
       {errors.email && (
-        <p id="customer-email-error" role="alert" style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>
+        <p id="customer-email-error" role="alert" style={{ color: 'var(--danger)', margin: '0.25rem 0 0' }}>
           Error: {errors.email}
         </p>
       )}
@@ -134,7 +136,7 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
         style={inputStyle('phone')}
       />
       {errors.phone && (
-        <p id="customer-phone-error" role="alert" style={{ color: '#b91c1c', margin: '0.25rem 0 0' }}>
+        <p id="customer-phone-error" role="alert" style={{ color: 'var(--danger)', margin: '0.25rem 0 0' }}>
           Error: {errors.phone}
         </p>
       )}
@@ -186,8 +188,8 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
           type="submit"
           disabled={isSubmitting}
           style={{
-            backgroundColor: '#2563eb',
-            color: '#fff',
+            backgroundColor: 'var(--accent)',
+            color: 'var(--accent-contrast)',
             border: 'none',
             padding: '0.9rem 1.4rem',
             borderRadius: '0.5rem',
@@ -202,8 +204,8 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
             type="button"
             onClick={onCancel}
             style={{
-              backgroundColor: '#6b7280',
-              color: '#fff',
+              backgroundColor: 'var(--button-secondary-bg)',
+              color: 'var(--button-secondary-text)',
               border: 'none',
               padding: '0.9rem 1.4rem',
               borderRadius: '0.5rem',
