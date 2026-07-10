@@ -44,18 +44,57 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
   const validate = () => {
     const nextErrors: CustomerFormErrors = {};
 
-    if (!formData.name.trim()) {
+    const nameValue = formData.name.trim();
+    const nameRegex = /^[A-Za-z\s'-]+$/;
+
+    if (!nameValue) {
       nextErrors.name = 'Name is required.';
+    } else if (nameValue.length < 3) {
+      nextErrors.name = 'Please enter a full name (minimum 3 characters).';
+    } else if (!nameRegex.test(nameValue)) {
+      nextErrors.name = 'Name should only contain letters, spaces, hyphens, or apostrophes.';
     }
 
-    if (!formData.email.trim()) {
+    const emailValue = formData.email.trim();
+    if (!emailValue) {
       nextErrors.email = 'Email is required.';
-    } else if (!validateEmail(formData.email.trim())) {
+    } else if (!validateEmail(emailValue)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
 
-    if (!formData.phone.trim()) {
+    const phoneValue = formData.phone.trim();
+    if (!phoneValue) {
       nextErrors.phone = 'Phone is required.';
+    } else if (!/^\+?[0-9\s().-]{10,20}$/.test(phoneValue)) {
+      nextErrors.phone = 'Please enter a valid phone number with at least 10 digits.';
+    }
+
+    const addressValue = formData.address.trim();
+    if (!addressValue) {
+      nextErrors.address = 'Address is required.';
+    } else if (addressValue.length < 8) {
+      nextErrors.address = 'Please enter a more complete address.';
+    }
+
+    const cityValue = formData.city.trim();
+    if (!cityValue) {
+      nextErrors.city = 'City is required.';
+    } else if (!/^[A-Za-z\s'-]{2,50}$/.test(cityValue)) {
+      nextErrors.city = 'Please enter a valid city name.';
+    }
+
+    const stateValue = formData.state.trim();
+    if (!stateValue) {
+      nextErrors.state = 'State is required.';
+    } else if (!/^[A-Za-z\s'-]{2,50}$/.test(stateValue)) {
+      nextErrors.state = 'Please enter a valid state name.';
+    }
+
+    const zipValue = formData.zip.trim();
+    if (!zipValue) {
+      nextErrors.zip = 'ZIP code is required.';
+    } else if (!/^\d{5}(?:-\d{4})?$/.test(zipValue)) {
+      nextErrors.zip = 'Please enter a valid ZIP code.';
     }
 
     setErrors(nextErrors);
@@ -89,69 +128,84 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
   });
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem', maxWidth: '700px' }}>
-      <label htmlFor="customer-name">Name</label>
-      <input
-        id="customer-name"
-        type="text"
-        name="name"
-        value={formData.name}
-        onChange={handleChange}
-        aria-invalid={Boolean(errors.name)}
-        aria-describedby={errors.name ? 'customer-name-error' : undefined}
-        style={inputStyle('name')}
-      />
-      {errors.name && (
-        <p id="customer-name-error" role="alert" style={{ color: 'var(--danger)', margin: '0.25rem 0 0' }}>
-          Error: {errors.name}
-        </p>
-      )}
+    <form onSubmit={handleSubmit} className="customer-form" noValidate>
+      <div className="form-field">
+        <label htmlFor="customer-name">Name *</label>
+        <input
+          id="customer-name"
+          type="text"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? 'customer-name-error' : undefined}
+          style={inputStyle('name')}
+        />
+        {errors.name && (
+          <p id="customer-name-error" role="alert" className="field-error">
+            {errors.name}
+          </p>
+        )}
+      </div>
 
-      <label htmlFor="customer-email">Email</label>
-      <input
-        id="customer-email"
-        type="email"
-        name="email"
-        value={formData.email}
-        onChange={handleChange}
-        aria-invalid={Boolean(errors.email)}
-        aria-describedby={errors.email ? 'customer-email-error' : undefined}
-        style={inputStyle('email')}
-      />
-      {errors.email && (
-        <p id="customer-email-error" role="alert" style={{ color: 'var(--danger)', margin: '0.25rem 0 0' }}>
-          Error: {errors.email}
-        </p>
-      )}
+      <div className="form-field">
+        <label htmlFor="customer-email">Email *</label>
+        <input
+          id="customer-email"
+          type="email"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? 'customer-email-error' : undefined}
+          style={inputStyle('email')}
+        />
+        {errors.email && (
+          <p id="customer-email-error" role="alert" className="field-error">
+            {errors.email}
+          </p>
+        )}
+      </div>
 
-      <label htmlFor="customer-phone">Phone</label>
-      <input
-        id="customer-phone"
-        type="tel"
-        name="phone"
-        value={formData.phone}
-        onChange={handleChange}
-        aria-invalid={Boolean(errors.phone)}
-        aria-describedby={errors.phone ? 'customer-phone-error' : undefined}
-        style={inputStyle('phone')}
-      />
-      {errors.phone && (
-        <p id="customer-phone-error" role="alert" style={{ color: 'var(--danger)', margin: '0.25rem 0 0' }}>
-          Error: {errors.phone}
-        </p>
-      )}
+      <div className="form-field">
+        <label htmlFor="customer-phone">Phone *</label>
+        <input
+          id="customer-phone"
+          type="tel"
+          name="phone"
+          value={formData.phone}
+          onChange={handleChange}
+          aria-invalid={Boolean(errors.phone)}
+          aria-describedby={errors.phone ? 'customer-phone-error' : undefined}
+          style={inputStyle('phone')}
+        />
+        {errors.phone && (
+          <p id="customer-phone-error" role="alert" className="field-error">
+            {errors.phone}
+          </p>
+        )}
+      </div>
 
-      <label htmlFor="customer-address">Address</label>
-      <input
-        id="customer-address"
-        type="text"
-        name="address"
-        value={formData.address}
-        onChange={handleChange}
-        style={inputStyle('address')}
-      />
+      <div className="form-field">
+        <label htmlFor="customer-address">Address</label>
+        <input
+          id="customer-address"
+          type="text"
+          name="address"
+          value={formData.address}
+          onChange={handleChange}
+          aria-invalid={Boolean(errors.address)}
+          aria-describedby={errors.address ? 'customer-address-error' : undefined}
+          style={inputStyle('address')}
+        />
+        {errors.address && (
+          <p id="customer-address-error" role="alert" className="field-error">
+            {errors.address}
+          </p>
+        )}
+      </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+      <div className="form-field">
         <label htmlFor="customer-city">City</label>
         <input
           id="customer-city"
@@ -159,59 +213,63 @@ const CustomerForm = ({ initialData, onSubmit, onCancel }: CustomerFormProps) =>
           name="city"
           value={formData.city}
           onChange={handleChange}
+          aria-invalid={Boolean(errors.city)}
+          aria-describedby={errors.city ? 'customer-city-error' : undefined}
           style={inputStyle('city')}
         />
-
-        <label htmlFor="customer-state">State</label>
-        <input
-          id="customer-state"
-          type="text"
-          name="state"
-          value={formData.state}
-          onChange={handleChange}
-          style={inputStyle('state')}
-        />
+        {errors.city && (
+          <p id="customer-city-error" role="alert" className="field-error">
+            {errors.city}
+          </p>
+        )}
       </div>
 
-      <label htmlFor="customer-zip">ZIP Code</label>
-      <input
-        id="customer-zip"
-        type="text"
-        name="zip"
-        value={formData.zip}
-        onChange={handleChange}
-        style={inputStyle('zip')}
-      />
+      <div className="field-row">
+        <div className="form-field">
+          <label htmlFor="customer-state">State</label>
+          <input
+            id="customer-state"
+            type="text"
+            name="state"
+            value={formData.state}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.state)}
+            aria-describedby={errors.state ? 'customer-state-error' : undefined}
+            style={inputStyle('state')}
+          />
+          {errors.state && (
+            <p id="customer-state-error" role="alert" className="field-error">
+              {errors.state}
+            </p>
+          )}
+        </div>
 
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          style={{
-            backgroundColor: 'var(--accent)',
-            color: 'var(--accent-contrast)',
-            border: 'none',
-            padding: '0.9rem 1.4rem',
-            borderRadius: '0.5rem',
-            cursor: isSubmitting ? 'not-allowed' : 'pointer',
-            fontWeight: 700,
-          }}
-        >
+        <div className="form-field">
+          <label htmlFor="customer-zip">ZIP Code</label>
+          <input
+            id="customer-zip"
+            type="text"
+            name="zip"
+            value={formData.zip}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.zip)}
+            aria-describedby={errors.zip ? 'customer-zip-error' : undefined}
+            style={inputStyle('zip')}
+          />
+          {errors.zip && (
+            <p id="customer-zip-error" role="alert" className="field-error">
+              {errors.zip}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="form-actions">
+        <button type="submit" disabled={isSubmitting} className="btn-primary">
           {isSubmitting ? 'Saving...' : isEditMode ? 'Update Customer' : 'Add Customer'}
         </button>
         {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            style={{
-              backgroundColor: 'var(--button-secondary-bg)',
-              color: 'var(--button-secondary-text)',
-              border: 'none',
-              padding: '0.9rem 1.4rem',
-              borderRadius: '0.5rem',
-              cursor: 'pointer',
-            }}
-          >
+          <button type="button" onClick={onCancel} className="btn-secondary">
             Cancel
           </button>
         )}
