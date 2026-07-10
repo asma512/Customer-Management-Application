@@ -30,11 +30,11 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   render() {
     if (this.state.hasError) {
       return (
-        <section style={{ padding: '2rem' }}>
+        <section style={{ padding: '2rem', backgroundColor: 'var(--surface)', borderRadius: '0.75rem', boxShadow: 'var(--shadow)' }}>
           <h1>Something went wrong.</h1>
           <p>We’re sorry — an unexpected error happened in the app.</p>
           {this.state.error && (
-            <pre style={{ whiteSpace: 'pre-wrap', color: '#b91c1c' }}>
+            <pre style={{ whiteSpace: 'pre-wrap', color: 'var(--danger)' }}>
               {this.state.error.message}
             </pre>
           )}
@@ -43,8 +43,8 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             onClick={this.resetError}
             style={{
               marginTop: '1rem',
-              backgroundColor: '#2563eb',
-              color: '#fff',
+              backgroundColor: 'var(--accent)',
+              color: 'var(--accent-contrast)',
               border: 'none',
               padding: '0.8rem 1.2rem',
               borderRadius: '0.5rem',
