@@ -77,7 +77,7 @@ The application connects to a REST API powered by JSON Server and is deployed to
 
    **Terminal 1 - Start the React application:**
    ```bash
-   npm start
+   npm run dev
    ```
    The application will open in your browser at `http://localhost:3000`
 
